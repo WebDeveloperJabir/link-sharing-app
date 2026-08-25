@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custoom Option</title>
+  </head>
+  <body>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .options-input {
+        width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+      .contents {
+        width: 100%;
+        /* background-color: rgb(173, 10, 10); */
+      }
+      .input-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        background-color: aqua;
+        cursor: pointer;
+        border-radius: 10px;
+      }
+      .left-side-contents {
+        display: flex;
+        margin-left: 15px;
+      }
+      .left-side-contents p {
+        margin-left: 10px;
+      }
+      .right-side-contents {
+        margin-right: 30px;
+      }
+      .right-side-contents img {
+        user-select: none;
+        transition: 0.3s ease transform;
+      }
+      .options-list {
+        background-color: rgb(10, 173, 119);
+        width: calc(100% - 20px);
+        position: absolute;
+        top: 100%;
+        transition: 0.3s ease all;
+        display: none;
+        margin-top: 10px;
+        border-radius: 10px;
+        padding: 10px;
+      }
+      .options-list ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+      }
+      hr {
+        border: 0.3px solid #e6e6e6;
+      }
+    </style>
+    <div class="options-input">
+      <div class="contents">
+        <div class="input-details" onclick="changeInputState()">
+          <div class="left-side-contents">
+            <!-- The content will change inside it -->
+            <img src="assets/images/icon-github.svg" alt="" />
+            <p>Github</p>
+          </div>
+          <div class="right-side-contents">
+            <img
+              src="assets/images/icon-chevron-down.svg"
+              alt=""
+              id="input-arrow-sign"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="options-list" id="options-list">
+        <ul>
+          <li>ee</li>
+          <hr />
+          <li>dd</li>
+          <hr />
+          <li>ff</li>
+        </ul>
+      </div>
+    </div>
+    <script>
+      let inputIsClosed = true;
+      let inputArrowSign = document.getElementById("input-arrow-sign");
+      let optionList = document.getElementById("options-list");
+      function changeInputState() {
+        inputIsClosed = !inputIsClosed;
+        if (inputIsClosed) {
+          inputArrowSign.style.transform = "rotate(0deg)";
+          optionList.style.display = "none";
+        } else {
+          inputArrowSign.style.transform = "rotate(180deg)";
+          optionList.style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>
